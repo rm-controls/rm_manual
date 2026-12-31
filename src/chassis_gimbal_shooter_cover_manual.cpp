@@ -111,7 +111,7 @@ void ChassisGimbalShooterCoverManual::changeGyroSpeedMode(SpeedMode speed_mode)
 void ChassisGimbalShooterCoverManual::updatePc(const rm_msgs::DbusData::ConstPtr& dbus_data)
 {
   ChassisGimbalShooterManual::updatePc(dbus_data);
-  if (ros::Time::now().toSec() - 1.0 > gimbal_output_on_time_.toSec())
+  if (!zipped_pitch_rate_pid_ || ros::Time::now().toSec() - 1.0 > gimbal_output_on_time_.toSec())
   {
     gimbal_cmd_sender_->setRate(-dbus_data->m_x * gimbal_scale_, -dbus_data->m_y * gimbal_scale_);
   }
