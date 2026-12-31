@@ -838,7 +838,7 @@ void ChassisGimbalShooterManual::zPress()
 {
   if (chassis_cmd_sender_->getMsg()->mode != rm_msgs::ChassisCmd::RAW && !deployed_)
   {
-    if ((ros::Time::now() - last_ballistic_solution_request_time_).toSec() < 3.0)
+    if ((ros::Time::now() - last_ballistic_solution_request_time_).toSec() < 3.0 && ballistic_solution_.data.size() >= 2)
     {
       ballistic_yaw_ = ballistic_solution_.data[0];
       ballistic_pitch_ = ballistic_solution_.data[1];
